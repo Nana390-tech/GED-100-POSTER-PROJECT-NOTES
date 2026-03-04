@@ -1,0 +1,448 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Career Project – Poster Notes</title>
+<style>
+  :root{
+    --c1:#6C3FC5;--c2:#E94580;--c3:#F7A500;--c4:#00B4A6;--c5:#3D7EFF;
+    --bg:#F4F0FC;--card:#fff;--text:#2D2054;--light:#F9F5FF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+  header{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:28px 20px 20px;text-align:center;}
+  header h1{font-size:1.7rem;margin-bottom:6px;}
+  header p{font-size:.95rem;opacity:.9;}
+
+  .student-bar{background:#fff;box-shadow:0 2px 12px #0001;padding:16px 20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .bar-label{font-size:.82rem;color:#888;}
+  .member-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;}
+  .member-row input{flex:1 1 180px;padding:10px 14px;border:2px solid #ddd;border-radius:10px;font-size:.95rem;outline:none;transition:.2s;}
+  .member-row input:focus{border-color:var(--c1);}
+  .member-row input.id-field{max-width:150px;}
+  .btn-mem{background:none;border:2px solid #ddd;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:.85rem;color:#777;transition:.2s;}
+  .btn-mem:hover{border-color:var(--c2);color:var(--c2);}
+  #addMemberBtn{background:var(--light);border:2px dashed var(--c1);color:var(--c1);border-radius:10px;padding:8px 18px;cursor:pointer;font-size:.85rem;font-weight:600;transition:.2s;}
+  #addMemberBtn:hover{background:#e6dcff;}
+
+  .progress-wrap{max-width:780px;margin:24px auto 0;padding:0 16px;}
+  .progress-label{display:flex;justify-content:space-between;font-size:.82rem;color:#888;margin-bottom:6px;}
+  .progress-bar{height:10px;background:#e0d8f7;border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:99px;transition:width .4s;}
+
+  .steps{max-width:780px;margin:20px auto 30px;padding:0 16px;}
+  .step-card{display:none;background:var(--card);border-radius:20px;box-shadow:0 4px 20px #0001;padding:28px;margin-bottom:16px;animation:fadeIn .3s;}
+  .step-card.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  .step-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .step-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:#fff;flex-shrink:0;}
+  .step-title{font-size:1.15rem;font-weight:700;}
+  .step-subtitle{font-size:.85rem;color:#888;margin-top:2px;}
+
+  .s1 .step-num{background:var(--c5);}
+  .s2 .step-num{background:var(--c4);}
+  .s3 .step-num{background:var(--c3);color:#333;}
+  .s4 .step-num{background:#2ECC71;}
+  .s5 .step-num{background:var(--c2);}
+  .s6 .step-num{background:var(--c1);}
+  .s7 .step-num{background:#E67E22;}
+  .s8 .step-num{background:#1ABC9C;}
+
+  .instr{background:var(--light);border-left:4px solid var(--c1);border-radius:0 12px 12px 0;padding:12px 16px;margin-bottom:14px;font-size:.9rem;line-height:1.6;}
+  .instr strong{color:var(--c1);}
+  .example{background:#FFF8E7;border-left:4px solid var(--c3);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:14px;font-size:.87rem;color:#6B4C00;}
+  .example em{display:block;margin-top:4px;font-style:italic;}
+  .tip{background:#E8F8F5;border-left:4px solid var(--c4);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:14px;font-size:.87rem;color:#0D5944;}
+
+  textarea{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:.95rem;resize:vertical;min-height:110px;outline:none;transition:.2s;line-height:1.6;}
+  textarea:focus{border-color:var(--c1);box-shadow:0 0 0 3px #6C3FC520;}
+  input[type=text],input[type=url]{width:100%;padding:12px 14px;border:2px solid #ddd;border-radius:12px;font-size:.95rem;outline:none;transition:.2s;}
+  input[type=text]:focus,input[type=url]:focus{border-color:var(--c1);box-shadow:0 0 0 3px #6C3FC520;}
+
+  .word-count{text-align:right;font-size:.78rem;color:#aaa;margin-top:4px;}
+  .word-count span{color:var(--c1);font-weight:600;}
+
+  .link-row{display:flex;gap:8px;margin-bottom:10px;align-items:center;}
+  .link-row input{flex:1;}
+  .btn-remove{background:#fee;border:none;color:#c0392b;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:.9rem;}
+  .btn-add-link{background:var(--light);border:2px dashed var(--c1);color:var(--c1);border-radius:10px;padding:10px 18px;cursor:pointer;font-size:.9rem;width:100%;font-weight:600;transition:.2s;}
+  .btn-add-link:hover{background:#e6dcff;}
+
+  .nav-btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+  .btn{padding:12px 28px;border:none;border-radius:12px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.2s;}
+  .btn-prev{background:#eee;color:#555;}
+  .btn-prev:hover{background:#ddd;}
+  .btn-next{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;flex:1;}
+  .btn-next:hover{opacity:.9;transform:translateY(-1px);}
+  .btn-finish{background:linear-gradient(135deg,var(--c4),var(--c5));color:#fff;flex:1;}
+
+  .val-msg{font-size:.83rem;color:var(--c2);margin-top:6px;display:none;}
+
+  .summary{display:none;max-width:780px;margin:20px auto 40px;padding:0 16px;}
+  .summary.show{display:block;}
+  .sum-header{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:20px 20px 0 0;padding:24px;text-align:center;}
+  .sum-header h2{font-size:1.4rem;}
+  .sum-body{background:#fff;border-radius:0 0 20px 20px;padding:24px;box-shadow:0 4px 20px #0001;}
+  .sum-section{border-left:4px solid var(--c1);padding:12px 16px;margin-bottom:16px;background:var(--light);border-radius:0 12px 12px 0;}
+  .sum-section h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:var(--c1);margin-bottom:6px;}
+  .sum-section p{font-size:.95rem;white-space:pre-wrap;line-height:1.6;}
+  .sum-links a{display:block;color:var(--c5);font-size:.9rem;word-break:break-all;margin-bottom:4px;}
+  .btn-print{background:linear-gradient(135deg,var(--c3),#E67E22);color:#fff;border:none;border-radius:12px;padding:14px 28px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;margin-top:10px;}
+  .btn-reset{background:#eee;color:#555;border:none;border-radius:12px;padding:12px 20px;font-size:.9rem;font-weight:600;cursor:pointer;width:100%;margin-top:8px;}
+  .badge{display:inline-block;background:linear-gradient(135deg,var(--c3),var(--c2));color:#fff;border-radius:99px;padding:4px 14px;font-size:.8rem;font-weight:700;margin-bottom:10px;}
+
+  @media print{
+    header,.student-bar,.progress-wrap,.steps,.btn-print,.btn-reset{display:none!important;}
+    .summary{display:block!important;max-width:100%;margin:0;padding:0;}
+    .sum-body{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📋 Career Project – Poster Notes</h1>
+  <p>Answer each question carefully. Your notes will help you build your poster!</p>
+</header>
+
+<!-- Student Bar -->
+<div class="student-bar" id="studentBar">
+  <div class="bar-label">👥 Group Members (pairs or groups of 3)</div>
+  <div class="member-row" id="member1">
+    <input type="text" placeholder="✏️ Member 1 Full Name" maxlength="60" class="mem-name"/>
+    <input type="text" placeholder="🪪 Student ID" maxlength="20" class="mem-id id-field"/>
+  </div>
+  <button id="addMemberBtn" onclick="addMember()">+ Add Member</button>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span id="stepLabel">Step 1 of 8</span>
+    <span id="pctLabel">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+</div>
+
+<div class="steps" id="stepsWrap">
+
+  <!-- STEP 1 -->
+  <div class="step-card s1 active" data-step="1">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div><div class="step-title">🎯 What is the job?</div><div class="step-subtitle">Choose the career you want to research</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Write the name of the job you want to study. Make sure it is a real job. You will use this name on your poster!</div>
+    <div class="example">💡 <strong>Example:</strong><em>I am going to work on the job of a Civil Engineer.</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> Choose a job you are interested in or one that is related to your studies.</div>
+    <input type="text" id="q1" placeholder="e.g. Civil Engineer, Doctor, Graphic Designer…" maxlength="120"/>
+    <div class="val-msg" id="v1">⚠️ Please write the name of the job before continuing.</div>
+    <div class="nav-btns">
+      <button class="btn btn-next" onclick="goNext(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card s2" data-step="2">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div><div class="step-title">📝 Job Description</div><div class="step-subtitle">What does this person do every day?</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Write 3–5 sentences to describe the job. Think about:<br>• What tasks do they do?<br>• Where do they work?<br>• Who do they work with?</div>
+    <div class="example">💡 <strong>Example:</strong><em>A civil engineer designs and builds roads, bridges, and buildings. They work in offices and on construction sites. They work with other engineers and construction workers.</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> Use simple sentences. Start with: <em>"A [job] is a person who…"</em></div>
+    <textarea id="q2" placeholder="Write your job description here…" oninput="wc('q2','wc2')"></textarea>
+    <div class="word-count">Words: <span id="wc2">0</span> (aim for 40–80 words)</div>
+    <div class="val-msg" id="v2">⚠️ Please write a job description (at least 20 words).</div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="goPrev(2)">← Back</button>
+      <button class="btn btn-next" onclick="goNext(2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-card s3" data-step="3">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div><div class="step-title">🔗 Source Links – Description</div><div class="step-subtitle">Where did you find the job description?</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Copy and paste the website link(s) where you found information about the job description. Add at least one link.</div>
+    <div class="example">💡 <strong>Example:</strong><em>https://www.indeed.com/career-advice/what-is-civil-engineering</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> Good websites to use: <strong>indeed.com</strong>, <strong>bls.gov</strong>, <strong>prospects.ac.uk</strong>, <strong>onetonline.org</strong></div>
+    <div id="links3"></div>
+    <button class="btn-add-link" onclick="addLink('links3')">+ Add a Website Link</button>
+    <div class="val-msg" id="v3">⚠️ Please add at least one website link.</div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="goPrev(3)">← Back</button>
+      <button class="btn btn-next" onclick="goNext(3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card s4" data-step="4">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div><div class="step-title">😊 Advantages of the Job</div><div class="step-subtitle">What are the good things about this job?</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Write 3–5 advantages (good points) of this job. Think about:<br>• Salary 💰 • Job security 🔒 • Helping people 🤝 • Learning &amp; growth 📚 • Work environment 🏢</div>
+    <div class="example">💡 <strong>Example:</strong><em>1. Civil engineers earn a high salary. 2. There are many job opportunities around the world. 3. You can work on important projects like bridges and airports.</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> Use a numbered list. Start each point with: <em>"First, … / Also, … / Another advantage is…"</em></div>
+    <textarea id="q4" placeholder="Write the advantages here…" oninput="wc('q4','wc4')"></textarea>
+    <div class="word-count">Words: <span id="wc4">0</span> (aim for 40–80 words)</div>
+    <div class="val-msg" id="v4">⚠️ Please write at least 3 advantages (20+ words).</div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="goPrev(4)">← Back</button>
+      <button class="btn btn-next" onclick="goNext(4)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-card s5" data-step="5">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <div><div class="step-title">😟 Disadvantages of the Job</div><div class="step-subtitle">What are the challenges of this job?</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Write 3–5 disadvantages (challenges or negative points) of this job. Think about:<br>• Long working hours ⏰ • Stress 😓 • Physical demands 💪 • Education needed 🎓 • Low pay (sometimes) 💸</div>
+    <div class="example">💡 <strong>Example:</strong><em>1. Civil engineers sometimes work very long hours. 2. The job can be stressful because of big deadlines. 3. You need to study for many years before you can work.</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> You can use: <em>"However, … / One disadvantage is… / On the other hand…"</em></div>
+    <textarea id="q5" placeholder="Write the disadvantages here…" oninput="wc('q5','wc5')"></textarea>
+    <div class="word-count">Words: <span id="wc5">0</span> (aim for 40–80 words)</div>
+    <div class="val-msg" id="v5">⚠️ Please write at least 3 disadvantages (20+ words).</div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="goPrev(5)">← Back</button>
+      <button class="btn btn-next" onclick="goNext(5)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step-card s6" data-step="6">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <div><div class="step-title">🎓 Qualifications Needed</div><div class="step-subtitle">What education or certificates do you need?</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Write the qualifications (education, degrees, certificates) needed for this job. Think about:<br>• High school diploma? • University degree? • Which subject? • Any special license or certificate?</div>
+    <div class="example">💡 <strong>Example:</strong><em>To become a civil engineer, you need a bachelor's degree in civil engineering and a professional engineering license.</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> Look for the "Requirements" or "Education" section on job websites.</div>
+    <textarea id="q6" placeholder="Write the qualifications here…" oninput="wc('q6','wc6')"></textarea>
+    <div class="word-count">Words: <span id="wc6">0</span> (aim for 20–40 words)</div>
+    <div class="val-msg" id="v6">⚠️ Please write the qualifications needed (at least 10 words).</div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="goPrev(6)">← Back</button>
+      <button class="btn btn-next" onclick="goNext(6)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="step-card s7" data-step="7">
+    <div class="step-header">
+      <div class="step-num">7</div>
+      <div><div class="step-title">🛠️ Skills Needed</div><div class="step-subtitle">What abilities does a person need for this job?</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Write the skills needed for this job. Include both:<br>• <strong>Hard skills</strong> – technical skills (e.g. using software, math)<br>• <strong>Soft skills</strong> – personal skills (e.g. teamwork, communication)</div>
+    <div class="example">💡 <strong>Example:</strong><em>Hard skills: knowledge of engineering software (AutoCAD), mathematics, project management.<br>Soft skills: communication, problem-solving, teamwork, and attention to detail.</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> Try to list at least 3 hard skills and 3 soft skills.</div>
+    <textarea id="q7" placeholder="Write the skills here…" oninput="wc('q7','wc7')"></textarea>
+    <div class="word-count">Words: <span id="wc7">0</span> (aim for 40–70 words)</div>
+    <div class="val-msg" id="v7">⚠️ Please write the skills needed (at least 20 words).</div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="goPrev(7)">← Back</button>
+      <button class="btn btn-next" onclick="goNext(7)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="step-card s8" data-step="8">
+    <div class="step-header">
+      <div class="step-num">8</div>
+      <div><div class="step-title">🌐 All Website Sources</div><div class="step-subtitle">List all websites you used for your research</div></div>
+    </div>
+    <div class="instr">📌 <strong>Instructions:</strong> Add ALL the websites you used to find information about this job. You need at least <strong>3 different websites</strong>. This shows your teacher where you did your research.</div>
+    <div class="example">💡 <strong>Example links:</strong><em>https://www.prospects.ac.uk/job-profiles<br>https://www.bls.gov/ooh/<br>https://www.onetonline.org/</em></div>
+    <div class="tip">✅ <strong>Tip:</strong> Make sure the links work! Try opening them in a new tab to check.</div>
+    <div id="links8"></div>
+    <button class="btn-add-link" onclick="addLink('links8')">+ Add a Website Link</button>
+    <div class="val-msg" id="v8">⚠️ Please add at least 3 website links.</div>
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="goPrev(8)">← Back</button>
+      <button class="btn btn-finish" onclick="finish()">✅ See My Notes Summary</button>
+    </div>
+  </div>
+
+</div><!-- /steps -->
+
+<!-- Summary -->
+<div class="summary" id="summary">
+  <div class="sum-header">
+    <div class="badge">🎉 Poster Notes Ready!</div>
+    <h2>Career Project – My Research Notes</h2>
+    <p id="sumStudent" style="opacity:.85;margin-top:6px;font-size:.9rem;"></p>
+  </div>
+  <div class="sum-body">
+    <div class="sum-section" style="border-color:var(--c5)"><h4>🎯 Q1 – Job Title</h4><p id="s1"></p></div>
+    <div class="sum-section" style="border-color:var(--c4)"><h4>📝 Q2 – Job Description</h4><p id="s2"></p></div>
+    <div class="sum-section" style="border-color:var(--c3)"><h4>🔗 Q3 – Description Sources</h4><div id="s3" class="sum-links"></div></div>
+    <div class="sum-section" style="border-color:#2ECC71"><h4>😊 Q4 – Advantages</h4><p id="s4"></p></div>
+    <div class="sum-section" style="border-color:var(--c2)"><h4>😟 Q5 – Disadvantages</h4><p id="s5"></p></div>
+    <div class="sum-section" style="border-color:var(--c1)"><h4>🎓 Q6 – Qualifications</h4><p id="s6"></p></div>
+    <div class="sum-section" style="border-color:#E67E22"><h4>🛠️ Q7 – Skills</h4><p id="s7"></p></div>
+    <div class="sum-section" style="border-color:#1ABC9C"><h4>🌐 Q8 – All Website Sources</h4><div id="s8" class="sum-links"></div></div>
+    <button class="btn-print" onclick="window.print()">🖨️ Print / Save My Notes</button>
+    <button class="btn-reset" onclick="resetAll()">🔄 Start Again</button>
+  </div>
+</div>
+
+<script>
+  let memberCount = 1;
+  let currentStep = 1;
+  const totalSteps = 8;
+
+  /* ── Group members ── */
+  function addMember() {
+    if (memberCount >= 3) return;
+    memberCount++;
+    const bar = document.getElementById('studentBar');
+    const btn = document.getElementById('addMemberBtn');
+    const row = document.createElement('div');
+    row.className = 'member-row';
+    row.id = 'member' + memberCount;
+    row.innerHTML = `<input type="text" placeholder="✏️ Member ${memberCount} Full Name" maxlength="60" class="mem-name"/>
+      <input type="text" placeholder="🪪 Student ID" maxlength="20" class="mem-id id-field"/>
+      <button class="btn-mem" onclick="removeMember(${memberCount})">✕</button>`;
+    bar.insertBefore(row, btn);
+    if (memberCount >= 3) btn.style.display = 'none';
+  }
+
+  function removeMember(n) {
+    document.getElementById('member' + n).remove();
+    memberCount--;
+    document.getElementById('addMemberBtn').style.display = '';
+  }
+
+  function getMembers() {
+    return Array.from(document.querySelectorAll('.member-row')).map(row => {
+      const name = row.querySelector('.mem-name').value.trim();
+      const id = row.querySelector('.mem-id').value.trim();
+      return name ? `${name}${id ? ' (' + id + ')' : ''}` : null;
+    }).filter(Boolean);
+  }
+
+  /* ── Progress ── */
+  function updateProgress() {
+    const pct = Math.round(((currentStep - 1) / totalSteps) * 100);
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('stepLabel').textContent = 'Step ' + currentStep + ' of ' + totalSteps;
+    document.getElementById('pctLabel').textContent = pct + '%';
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
+    document.querySelector('[data-step="' + n + '"]').classList.add('active');
+    currentStep = n;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Word count ── */
+  function wc(id, wcId) {
+    const txt = document.getElementById(id).value.trim();
+    document.getElementById(wcId).textContent = txt ? txt.split(/\s+/).length : 0;
+  }
+
+  function countWords(id) {
+    const txt = document.getElementById(id).value.trim();
+    return txt ? txt.split(/\s+/).length : 0;
+  }
+
+  function showVal(id, show) {
+    document.getElementById(id).style.display = show ? 'block' : 'none';
+  }
+
+  /* ── Links ── */
+  function addLink(containerId) {
+    const wrap = document.getElementById(containerId);
+    const row = document.createElement('div');
+    row.className = 'link-row';
+    row.innerHTML = '<input type="url" placeholder="https://www.example.com"/><button class="btn-remove" onclick="this.parentElement.remove()">✕</button>';
+    wrap.appendChild(row);
+  }
+
+  function getLinks(containerId) {
+    return Array.from(document.querySelectorAll('#' + containerId + ' input[type=url]'))
+      .map(i => i.value.trim()).filter(v => v);
+  }
+
+  /* ── Navigation ── */
+  function goNext(step) {
+    if (step === 1) { if (!document.getElementById('q1').value.trim()) { showVal('v1', true); return; } showVal('v1', false); }
+    if (step === 2) { if (countWords('q2') < 20) { showVal('v2', true); return; } showVal('v2', false); }
+    if (step === 3) { if (getLinks('links3').length < 1) { showVal('v3', true); return; } showVal('v3', false); }
+    if (step === 4) { if (countWords('q4') < 20) { showVal('v4', true); return; } showVal('v4', false); }
+    if (step === 5) { if (countWords('q5') < 20) { showVal('v5', true); return; } showVal('v5', false); }
+    if (step === 6) { if (countWords('q6') < 10) { showVal('v6', true); return; } showVal('v6', false); }
+    if (step === 7) { if (countWords('q7') < 20) { showVal('v7', true); return; } showVal('v7', false); }
+    showStep(step + 1);
+  }
+
+  function goPrev(step) { showStep(step - 1); }
+
+  /* ── Finish ── */
+  function finish() {
+    const links8 = getLinks('links8');
+    if (links8.length < 3) { showVal('v8', true); return; } showVal('v8', false);
+
+    const members = getMembers();
+    document.getElementById('sumStudent').textContent =
+      members.length ? 'Group: ' + members.join(' | ') : 'No names entered';
+
+    document.getElementById('s1').textContent = document.getElementById('q1').value.trim() || '—';
+    document.getElementById('s2').textContent = document.getElementById('q2').value.trim() || '—';
+    document.getElementById('s4').textContent = document.getElementById('q4').value.trim() || '—';
+    document.getElementById('s5').textContent = document.getElementById('q5').value.trim() || '—';
+    document.getElementById('s6').textContent = document.getElementById('q6').value.trim() || '—';
+    document.getElementById('s7').textContent = document.getElementById('q7').value.trim() || '—';
+
+    function renderLinks(links, divId) {
+      const d = document.getElementById(divId);
+      d.innerHTML = '';
+      links.forEach(l => {
+        const a = document.createElement('a');
+        a.href = l; a.target = '_blank'; a.textContent = l;
+        d.appendChild(a);
+      });
+      if (!links.length) d.innerHTML = '<span style="color:#aaa">No links added.</span>';
+    }
+    renderLinks(getLinks('links3'), 's3');
+    renderLinks(links8, 's8');
+
+    document.getElementById('stepsWrap').style.display = 'none';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('summary').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Reset ── */
+  function resetAll() {
+    if (!confirm('Are you sure you want to start again? All your notes will be cleared.')) return;
+    document.querySelectorAll('textarea, input[type=text]').forEach(el => el.value = '');
+    document.querySelectorAll('input[type=url]').forEach(el => el.value = '');
+    document.querySelectorAll('.word-count span').forEach(el => el.textContent = '0');
+    document.querySelectorAll('.val-msg').forEach(el => el.style.display = 'none');
+    // Remove added members
+    [2, 3].forEach(n => { const el = document.getElementById('member' + n); if (el) el.remove(); });
+    memberCount = 1;
+    document.getElementById('addMemberBtn').style.display = '';
+    document.getElementById('summary').classList.remove('show');
+    document.getElementById('stepsWrap').style.display = 'block';
+    document.querySelector('.progress-wrap').style.display = 'block';
+    showStep(1);
+  }
+
+  // Init
+  addLink('links3');
+  addLink('links8');
+  updateProgress();
+</script>
+</body>
+</html>
